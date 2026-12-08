@@ -3,79 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TICKET IMAGINAIRE — Protocole de Départ</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Lora:ital,wght@0,500;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <title>TICKET IMAGINAIRE</title>
+  <link rel="stylesheet" href="https://use.typekit.net/lao3nhb.css">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <main class="container">
-    <!-- ЭКРАН 1: Инструкция-протокол -->
-    <section id="stepProtocol" class="card protocol-card">
-      <span class="sparkle top-left">✦</span>
-      <span class="sparkle top-right">✦</span>
+  <main class="ticket-sheet">
+    <!-- Твой реальный орнамент поверх всей композиции -->
+    <img src="ornament.png" alt="" class="ornament-frame" aria-hidden="true" />
 
-      <div class="badge">PROTOCOLE D'EMBARQUEMENT</div>
-      <h1>Ticket Imaginaire</h1>
-      <p class="lead">
-        Suivez ces trois gestes pour activer votre départ dans l'espace :
-      </p>
+    <!-- ЭКРАН 1: Протокол -->
+    <section id="stepProtocol" class="content">
+      <header class="ticket-header">
+        <h1>TICKET<br>IMAGINAIRE</h1>
+        <p class="subtitle">
+          le présent billet est valable pour<br>
+          une destination de votre choix.
+        </p>
+      </header>
 
-      <ol class="steps-list">
+      <div class="perforation"></div>
+
+      <ol class="protocol-steps">
         <li>
-          <span class="step-num">01</span>
-          <div class="step-text">
-            <strong>Détachez un billet</strong> le long des pointillés suspendus.
-          </div>
+          <span class="num">01</span>
+          <p>Détachez un billet le long des pointillés.</p>
         </li>
         <li>
-          <span class="step-num">02</span>
-          <div class="step-text">
-            <strong>Écrivez votre destination</strong> sur la souche du bas (gardez le haut avec vous).
-          </div>
+          <span class="num">02</span>
+          <p>Écrivez votre destination sur la souche du bas (gardez le haut).</p>
         </li>
         <li>
-          <span class="step-num">03</span>
-          <div class="step-text">
-            <strong>Accrochez votre souche</strong> au fil sur le mur, puis validez votre départ ci-dessous.
-          </div>
+          <span class="num">03</span>
+          <p>Accrochez votre destination au fil sur le mur.</p>
         </li>
       </ol>
 
-      <button id="validateBtn" class="btn-primary">
-        J'ai accroché mon billet →
+      <button id="validateBtn" class="action-btn">
+        J’ai accroché mon billet →
       </button>
+
+      <footer class="ticket-meta">
+        <span>SIÈGE : AU CHOIX</span>
+        <span>BAGAGES : AUCUN</span>
+      </footer>
     </section>
 
-    <!-- ЭКРАН 2: Посадочный штамп и «окно в никуда» (появляется после нажатия) -->
-    <section id="stepStamped" class="card stamped-card hidden">
-      <div class="horizon-window">
-        <div class="window-glare"></div>
-        <span class="window-sparkle s1">✦</span>
-        <span class="window-sparkle s2">✦</span>
-        <div class="stamp-ring">
-          <span class="stamp-status">DÉPART VALIDÉ</span>
-          <span class="stamp-time" id="departTime">14:32:08</span>
-          <span class="stamp-code" id="passengerCode">BILLET N° 014</span>
-        </div>
+    <!-- ЭКРАН 2: Подтверждение -->
+    <section id="stepStamped" class="content hidden">
+      <header class="ticket-header">
+        <p class="eyebrow">DÉPART ENREGISTRÉ</p>
+        <h1 id="departTime" class="time-display">14:32:08</h1>
+      </header>
+
+      <div class="perforation"></div>
+
+      <div class="poetic-block">
+        <p class="question">le lieu ?<br>à vous de l’imaginer.</p>
+        <p class="note">
+          Votre destination est suspendue dans l’espace.<br>
+          Bon voyage, sans bagages.
+        </p>
+        <p id="passengerCode" class="ticket-number">N° 018</p>
       </div>
 
-      <h2>Bon voyage, sans bagages.</h2>
-      <p class="poetic-note">
-        Votre destination est désormais suspendue dans l'espace.<br>
-        Conservez la partie supérieure de votre billet : votre siège reste au choix.
-      </p>
-
-      <div class="meta-footer">
+      <footer class="ticket-meta">
         <span>SIÈGE : AU CHOIX</span>
-        <span>•</span>
         <span>BAGAGES : AUCUN</span>
-      </div>
+      </footer>
 
-      <button id="resetBtn" class="btn-ghost">
-        ← Revoir les instructions
+      <button id="resetBtn" class="link-btn">
+        ← revoir le protocole
       </button>
     </section>
   </main>
@@ -107,8 +106,7 @@
 
     validateBtn.addEventListener('click', () => {
       departTime.textContent = getCurrentTime();
-      passengerCode.textContent = 'PASSAGER N° ' + getNextTicketNumber();
-
+      passengerCode.textContent = 'N° ' + getNextTicketNumber();
       stepProtocol.classList.add('hidden');
       stepStamped.classList.remove('hidden');
     });
