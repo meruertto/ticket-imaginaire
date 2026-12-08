@@ -5,69 +5,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TICKET IMAGINAIRE</title>
   <link rel="stylesheet" href="https://use.typekit.net/lao3nhb.css">
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
 
-  <!-- Живой фон с летающими звёздами и искрами -->
+  <!-- Летающие звёзды с искрами на фоне -->
   <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- Зернистый ризо-слой поверх всего -->
+  <div class="riso-grain" aria-hidden="true"></div>
 
   <main class="ticket-wrapper">
     <div class="ticket">
-      <!-- Тонкая белая внутренняя рамка как на бумажном билете -->
       <div class="white-border">
         <img src="ornament.png" alt="" class="ornament-frame" aria-hidden="true" />
 
         <!-- ЭКРАН 1: Протокол -->
         <section id="stepProtocol" class="ticket-body">
-          <div class="upper-part">
-            <header class="ticket-header">
-              <svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 0 L13.6 9.2 L20.5 3.5 L14.8 10.4 L24 12 L14.8 13.6 L20.5 20.5 L13.6 14.8 L12 24 L10.4 14.8 L3.5 20.5 L9.2 13.6 L0 12 L9.2 10.4 L3.5 3.5 L10.4 9.2 Z"/>
-              </svg>
-              <h1>TICKET<br>IMAGINAIRE</h1>
-              <p class="lead">3 gestes pour activer votre départ</p>
-            </header>
+          <header class="ticket-header">
+            <h1>TICKET<br>IMAGINAIRE</h1>
+            <p class="lead">3 gestes pour activer votre départ</p>
+          </header>
 
-            <ol class="steps">
-              <li>
-                <span class="num">01</span>
-                <p>Détachez un billet.</p>
-              </li>
-              <li>
-                <span class="num">02</span>
-                <p>Écrivez votre destination sur la souche.</p>
-              </li>
-              <li>
-                <span class="num">03</span>
-                <p>Accrochez-la au fil sur le mur.</p>
-              </li>
-            </ol>
-          </div>
+          <ol class="steps">
+            <li>
+              <span class="num">01</span>
+              <p>Détachez un billet.</p>
+            </li>
+            <li>
+              <span class="num">02</span>
+              <p>Écrivez votre destination sur la souche.</p>
+            </li>
+            <li>
+              <span class="num">03</span>
+              <p>Accrochez-la au fil sur le mur.</p>
+            </li>
+          </ol>
 
-          <!-- Белая точечная линия отрыва -->
           <div class="perforation-dots" aria-hidden="true"></div>
 
-          <!-- Нижняя «отрывная» часть с кнопкой -->
           <div class="stub-part">
-            <button id="validateBtn" class="pill-btn">
-              <span>Valider mon départ</span>
-              <svg class="btn-star" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 0 L13.8 9.2 L20.5 3.5 L14.8 10.4 L24 12 L14.8 13.6 L20.5 20.5 L13.8 14.8 L12 24 L10.2 14.8 L3.5 20.5 L9.2 13.6 L0 12 L9.2 10.4 L3.5 3.5 L10.2 9.2 Z"/>
-              </svg>
+            <button id="validateBtn" class="ticket-action">
+              VALIDER MON DÉPART →
             </button>
           </div>
         </section>
 
         <!-- ЭКРАН 2: Подтверждение -->
         <section id="stepStamped" class="ticket-body hidden">
-          <div class="upper-part stamped-center">
-            <svg class="star-icon big" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 0 L13.6 9.2 L20.5 3.5 L14.8 10.4 L24 12 L14.8 13.6 L20.5 20.5 L13.6 14.8 L12 24 L10.4 14.8 L3.5 20.5 L9.2 13.6 L0 12 L9.2 10.4 L3.5 3.5 L10.4 9.2 Z"/>
-            </svg>
+          <header class="ticket-header">
             <p class="eyebrow">DÉPART VALIDÉ</p>
-            <h1 id="departTime" class="time-display">23:52:00</h1>
-            <p id="passengerCode" class="ticket-num">N° 001</p>
+            <h1 id="departTime" class="time-display">23:58:13</h1>
+          </header>
+
+          <div class="stamped-info">
+            <div class="info-row">
+              <span class="info-label">BILLET</span>
+              <span id="passengerCode" class="info-value">N° 001</span>
+            </div>
             <p class="poetic-text">
               Bon voyage.<br>
               Votre destination flotte désormais dans l’espace.
@@ -77,8 +72,8 @@
           <div class="perforation-dots" aria-hidden="true"></div>
 
           <div class="stub-part">
-            <button id="resetBtn" class="ghost-btn">
-              ← Revoir les étapes
+            <button id="resetBtn" class="ticket-action">
+              ← REVOIR LES ÉTAPES
             </button>
           </div>
         </section>
@@ -87,7 +82,6 @@
   </main>
 
   <script>
-    // --- 1. Логика билета ---
     const stepProtocol = document.getElementById('stepProtocol');
     const stepStamped = document.getElementById('stepStamped');
     const validateBtn = document.getElementById('validateBtn');
@@ -112,12 +106,12 @@
       });
     }
 
-    validateBtn.addEventListener('click', (e) => {
+    validateBtn.addEventListener('click', () => {
       departTime.textContent = getCurrentTime();
       passengerCode.textContent = 'N° ' + getNextTicketNumber();
       stepProtocol.classList.add('hidden');
       stepStamped.classList.remove('hidden');
-      spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 26);
+      spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 24);
     });
 
     resetBtn.addEventListener('click', () => {
@@ -125,7 +119,7 @@
       stepProtocol.classList.remove('hidden');
     });
 
-    // --- 2. Анимация летающих восьмилучевых звёзд с искрами ---
+    // Летающие восьмилучевые звёзды с искрами на фоне
     const canvas = document.getElementById('starfield');
     const ctx = canvas.getContext('2d');
     let W = 0, H = 0, dpr = 1;
@@ -147,11 +141,11 @@
     const flyers = Array.from({ length: 7 }, (_, i) => ({
       x: Math.random() * W,
       y: Math.random() * H,
-      vx: (Math.random() > 0.5 ? 1 : -1) * (0.55 + Math.random() * 0.8),
-      vy: (Math.random() - 0.5) * 0.65,
-      size: 7 + Math.random() * 6,
+      vx: (Math.random() > 0.5 ? 1 : -1) * (0.55 + Math.random() * 0.75),
+      vy: (Math.random() - 0.5) * 0.6,
+      size: 7 + Math.random() * 5,
       rot: Math.random() * Math.PI,
-      vrot: (Math.random() - 0.5) * 0.025,
+      vrot: (Math.random() - 0.5) * 0.02,
       phase: i * 1.1
     }));
 
@@ -179,14 +173,14 @@
     function spawnBurst(x, y, count) {
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = 1.2 + Math.random() * 3.4;
+        const speed = 1.2 + Math.random() * 3.2;
         sparks.push({
           x, y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          size: 2.5 + Math.random() * 3.5,
+          size: 2.2 + Math.random() * 3,
           life: 1,
-          decay: 0.018 + Math.random() * 0.02,
+          decay: 0.02 + Math.random() * 0.02,
           color: Math.random() > 0.35 ? '#fff38a' : '#ffffff'
         });
       }
@@ -195,34 +189,30 @@
     function animate(time) {
       ctx.clearRect(0, 0, W, H);
 
-      // Летающие звёзды
       for (const s of flyers) {
-        s.x += s.vx + Math.sin(time * 0.001 + s.phase) * 0.25;
-        s.y += s.vy + Math.cos(time * 0.0012 + s.phase) * 0.25;
+        s.x += s.vx + Math.sin(time * 0.001 + s.phase) * 0.22;
+        s.y += s.vy + Math.cos(time * 0.0012 + s.phase) * 0.22;
         s.rot += s.vrot;
 
-        // Плавно разворачиваем у краёв экрана, чтобы летали туда-сюда
         if (s.x < 24 || s.x > W - 24) s.vx *= -1;
         if (s.y < 24 || s.y > H - 24) s.vy *= -1;
 
-        // Оставляем за звездой шлейф из искр
-        if (Math.random() < 0.55) {
+        if (Math.random() < 0.5) {
           sparks.push({
             x: s.x + (Math.random() - 0.5) * 4,
             y: s.y + (Math.random() - 0.5) * 4,
-            vx: -s.vx * 0.2 + (Math.random() - 0.5) * 0.35,
-            vy: -s.vy * 0.2 + (Math.random() - 0.5) * 0.35,
-            size: 1.4 + Math.random() * 2.2,
-            life: 0.9,
+            vx: -s.vx * 0.18 + (Math.random() - 0.5) * 0.3,
+            vy: -s.vy * 0.18 + (Math.random() - 0.5) * 0.3,
+            size: 1.4 + Math.random() * 2,
+            life: 0.85,
             decay: 0.02 + Math.random() * 0.015,
             color: Math.random() > 0.4 ? '#fff282' : '#ffffff'
           });
         }
 
-        drawStar8(s.x, s.y, s.size, s.rot, 0.92, '#fff078');
+        drawStar8(s.x, s.y, s.size, s.rot, 0.9, '#fff078');
       }
 
-      // Искры-шлейф
       for (let i = sparks.length - 1; i >= 0; i--) {
         const p = sparks[i];
         p.x += p.vx;
