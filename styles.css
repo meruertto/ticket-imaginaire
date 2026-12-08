@@ -1,6 +1,5 @@
 :root {
   --ink: #38499e;
-  --ink-deep: #25306e;
   --sky: #2c387a;
   --lavender: #8487c4;
   --pink: #e6a3d1;
@@ -33,7 +32,6 @@ body {
   pointer-events: none;
 }
 
-/* Зерно ризографии поверх всей сцены */
 .riso-grain {
   position: fixed;
   inset: 0;
@@ -58,7 +56,7 @@ body {
   filter: drop-shadow(0 24px 44px rgba(14, 19, 52, 0.42));
 }
 
-/* ВЕРХНЯЯ ЧАСТЬ БИЛЕТА с настоящими прозрачными вырезами внизу по углам */
+/* ВЕРХНЯЯ ЧАСТЬ БИЛЕТА */
 .ticket-top {
   position: relative;
   background: radial-gradient(circle at 50% 58%, var(--peach) 0%, var(--pink) 58%, var(--lavender) 100%);
@@ -73,7 +71,7 @@ body {
   mask-composite: intersect;
 }
 
-/* НИЖНИЙ КОРЕШОК с настоящими прозрачными вырезами сверху по углам */
+/* НИЖНИЙ КОРЕШОК */
 .ticket-bottom {
   position: relative;
   background: linear-gradient(180deg, #df9ecc 0%, var(--lavender) 100%);
@@ -90,14 +88,12 @@ body {
   mask-composite: intersect;
 }
 
-/* Анимация физического отрыва корешка */
 .ticket-bottom.tearing {
   transform: translateY(150px) rotate(7deg);
   opacity: 0;
   pointer-events: none;
 }
 
-/* Белая точечная перфорация строго на стыке двух частей */
 .perforation-line {
   position: absolute;
   top: 0;
@@ -138,129 +134,81 @@ body {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: 62px 62px;
+  padding: 64px 74px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 24px;
 }
 
 h1 {
   font-family: "amboy-black", sans-serif;
-  font-size: 32px;
-  line-height: 0.95;
+  font-size: 30px;
+  line-height: 0.96;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   font-weight: 400;
   color: var(--ink);
 }
 
-.story {
-  font-size: 18px;
-  line-height: 1.38;
-  color: var(--ink-deep);
-}
-
-.hint {
-  font-size: 15px;
-  line-height: 1.35;
-  color: var(--ink);
-  opacity: 0.85;
-}
-
-/* Внутренность отрывного корешка */
-.stub-frame {
-  padding: 20px 22px;
+.steps {
+  list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
+  max-width: 210px;
 }
 
-.stub-label {
-  font-family: "amboy-black", sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.1em;
+.steps li {
+  font-size: 17px;
+  line-height: 1.35;
   color: var(--ink);
 }
 
-.dest-input {
+/* КОРЕШОК-КНОПКА */
+.stub-btn {
   width: 100%;
-  background: rgba(255, 255, 255, 0.45);
-  border: none;
-  border-bottom: 2px dashed var(--ink);
-  padding: 10px 12px;
-  color: var(--ink-deep);
-  font-family: "rhythm-two-solid", serif;
-  font-size: 19px;
-  outline: none;
-  border-radius: 6px 6px 0 0;
-  transition: background 0.15s ease;
-}
-
-.dest-input::placeholder {
-  color: rgba(56, 73, 158, 0.5);
-}
-
-.dest-input:focus {
-  background: rgba(255, 255, 255, 0.72);
-}
-
-.error-msg {
-  min-height: 18px;
-  font-size: 14px;
-  color: #a81c4c;
-}
-
-.tear-btn {
-  align-self: flex-start;
-  margin-top: 2px;
-  background: var(--ink);
-  color: var(--peach);
-  border: none;
-  border-radius: 999px;
-  padding: 11px 22px;
+  min-height: 82px;
+  background: transparent;
+  color: var(--ink);
   font-family: "amboy-black", sans-serif;
-  font-size: 13px;
+  font-size: 15px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: transform 0.15s ease, background 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s ease;
 }
 
-.tear-btn:hover {
-  background: var(--ink-deep);
-  transform: translateY(-1px);
+.stub-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
 }
 
-/* Блок после отрыва корешка */
+/* ПОСЛЕ ОТРЫВА */
 .after-tear {
-  margin-top: 22px;
+  margin-top: 24px;
   text-align: center;
-  color: var(--peach);
+  color: var(--white);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  animation: fadeIn 0.45s ease;
+  animation: fadeIn 0.4s ease;
 }
 
 .voyage-text {
-  font-size: 20px;
-  line-height: 1.4;
-}
-
-.voyage-text span {
-  font-family: "amboy-black", sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #fff38a;
+  font-family: "rhythm-two-solid", serif;
+  font-size: 22px;
+  color: var(--white);
 }
 
 .again-btn {
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--white);
   font-family: "amboy-black", sans-serif;
   font-size: 12px;
   letter-spacing: 0.1em;
@@ -268,20 +216,11 @@ h1 {
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 4px;
+  opacity: 0.85;
 }
 
 .hidden {
   display: none;
-}
-
-.shake {
-  animation: shake 0.32s ease;
-}
-
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-5px); }
-  75% { transform: translateX(5px); }
 }
 
 @keyframes fadeIn {
@@ -291,12 +230,12 @@ h1 {
 
 @media (max-width: 390px) {
   .safe-zone {
-    padding: 54px 48px;
+    padding: 56px 60px;
   }
   h1 {
-    font-size: 28px;
+    font-size: 27px;
   }
-  .story {
-    font-size: 16.5px;
+  .steps li {
+    font-size: 16px;
   }
 }
