@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TICKET IMAGINAIRE</title>
   <link rel="stylesheet" href="https://use.typekit.net/lao3nhb.css">
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
 
@@ -15,52 +15,34 @@
   <main class="ticket-wrapper">
     <div class="ticket-assembly">
 
-      <!-- ВЕРХНЯЯ ЧАСТЬ БИЛЕТА (остаётся на месте) -->
+      <!-- ВЕРХНЯЯ ЧАСТЬ БИЛЕТА -->
       <section class="ticket-top">
         <div class="white-frame">
           <img src="ornament.png" alt="" class="ornament-frame" aria-hidden="true" />
           <div class="safe-zone">
             <h1>TICKET<br>IMAGINAIRE</h1>
-            <p class="story">
-              Prenez un billet papier,<br>
-              écrivez votre destination<br>
-              et accrochez-la au fil.
-            </p>
-            <p class="hint">
-              Puis détachez votre talon ci-dessous<br>
-              pour lancer le départ.
-            </p>
+            <ol class="steps">
+              <li>Détachez un billet.</li>
+              <li>Écrivez votre destination.</li>
+              <li>Accrochez-la au fil.</li>
+            </ol>
           </div>
         </div>
       </section>
 
-      <!-- НИЖНИЙ ОТРЫВНОЙ КОРЕШОК (физически отрывается и падает) -->
+      <!-- НИЖНИЙ ОТРЫВНОЙ КОРЕШОК-КНОПКА -->
       <section id="ticketStub" class="ticket-bottom">
         <div class="perforation-line" aria-hidden="true"></div>
-        <div class="white-frame stub-frame">
-          <label for="destInput" class="stub-label">DESTINATION :</label>
-          <input
-            id="destInput"
-            class="dest-input"
-            type="text"
-            placeholder="Nommez-le..."
-            autocomplete="off"
-            maxlength="40"
-          />
-          <p id="errorMsg" class="error-msg" aria-live="polite"></p>
-          <button id="tearBtn" class="tear-btn" type="button">
-            DÉTACHER LE TALON
-          </button>
-        </div>
+        <button id="tearBtn" class="white-frame stub-btn" type="button">
+          VALIDER MON DÉPART
+        </button>
       </section>
 
-      <!-- ПОСЛЕ ОТРЫВА (появляется мягко под билетом) -->
+      <!-- ПОСЛЕ ОТРЫВА -->
       <section id="afterTear" class="after-tear hidden">
-        <p class="voyage-text">
-          Bon voyage vers <span id="chosenPlace"></span>.
-        </p>
+        <p class="voyage-text">Bon voyage.</p>
         <button id="newBtn" class="again-btn" type="button">
-          ← Nouveau départ
+          ← Revoir les étapes
         </button>
       </section>
 
@@ -69,53 +51,25 @@
 
   <script>
     const ticketStub = document.getElementById('ticketStub');
-    const destInput = document.getElementById('destInput');
-    const errorMsg = document.getElementById('errorMsg');
     const tearBtn = document.getElementById('tearBtn');
     const afterTear = document.getElementById('afterTear');
-    const chosenPlace = document.getElementById('chosenPlace');
     const newBtn = document.getElementById('newBtn');
 
-    function handleTear() {
-      const value = destInput.value.trim();
-      if (!value) {
-        errorMsg.textContent = 'Écrivez d’abord un lieu.';
-        destInput.focus();
-        ticketStub.classList.remove('shake');
-        void ticketStub.offsetWidth;
-        ticketStub.classList.add('shake');
-        return;
-      }
-
-      errorMsg.textContent = '';
-      chosenPlace.textContent = value;
-
-      // Искры прямо из линии отрыва
+    tearBtn.addEventListener('click', () => {
       const rect = ticketStub.getBoundingClientRect();
-      spawnBurst(rect.left + rect.width / 2, rect.top, 28);
+      spawnBurst(rect.left + rect.width / 2, rect.top, 26);
 
-      // Запускаем анимацию отрыва корешка
       ticketStub.classList.add('tearing');
 
       setTimeout(() => {
         ticketStub.classList.add('hidden');
         afterTear.classList.remove('hidden');
-      }, 680);
-    }
-
-    tearBtn.addEventListener('click', handleTear);
-    destInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') handleTear();
-    });
-    destInput.addEventListener('input', () => {
-      if (errorMsg.textContent) errorMsg.textContent = '';
+      }, 650);
     });
 
     newBtn.addEventListener('click', () => {
       afterTear.classList.add('hidden');
-      destInput.value = '';
       ticketStub.classList.remove('tearing', 'hidden');
-      destInput.focus();
     });
 
     // Летающие восьмилучевые звёзды с искрами на фоне
