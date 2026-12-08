@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TICKET IMAGINAIRE</title>
   <link rel="stylesheet" href="https://use.typekit.net/lao3nhb.css">
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
 
@@ -13,8 +13,9 @@
   <div class="riso-grain" aria-hidden="true"></div>
 
   <main class="stage">
-    <!-- БИЛЕТ -->
-    <div id="ticketAssembly" class="ticket-assembly">
+    <article class="ticket-assembly">
+
+      <!-- ВЕРХНЯЯ ЧАСТЬ: Протокол в 3 шага -->
       <section class="ticket-top">
         <div class="white-frame">
           <img src="ornament.png" alt="" class="ornament-frame" aria-hidden="true" />
@@ -29,139 +30,24 @@
         </div>
       </section>
 
-      <section id="ticketStub" class="ticket-bottom">
+      <!-- НИЖНИЙ КОРЕШОК: Note d'intention -->
+      <section class="ticket-bottom">
         <div class="perforation-line" aria-hidden="true"></div>
-        <button id="tearBtn" class="white-frame stub-btn" type="button">
-          VALIDER MON DÉPART
-        </button>
-      </section>
-    </div>
-
-    <!-- ЭКРАН РИТУАЛА (10 секунд паузы + эхо другого пассажира) -->
-    <section id="ritualScreen" class="ritual-screen hidden" aria-live="polite">
-      <p id="ritualPhrase" class="ritual-phrase">Fermez les yeux 10 secondes.</p>
-
-      <div id="timerWrap" class="timer-wrap">
-        <span id="countdownNum" class="countdown-num">10</span>
-        <div class="timer-track">
-          <div id="timerBar" class="timer-bar"></div>
+        <div class="white-frame note-frame">
+          <h2 class="note-title">LE PROJET</h2>
+          <p class="note-text">
+            Ticket Imaginaire est une installation participative autour de la notion de départ.
+            Sans horaire ni frontière, chaque billet invite à choisir un ailleurs — réel, rêvé ou intérieur —
+            et à le suspendre dans l’espace commun.
+          </p>
         </div>
-      </div>
+      </section>
 
-      <div id="echoBlock" class="echo-block hidden">
-        <p class="echo-label">AVANT VOUS, UN AUTRE VOYAGEUR EST PARTI VERS</p>
-        <p id="echoPlace" class="echo-place"></p>
-        <button id="newBtn" class="again-btn" type="button">
-          ← Revoir le billet
-        </button>
-      </div>
-    </section>
+    </article>
   </main>
 
   <script>
-    const ticketAssembly = document.getElementById('ticketAssembly');
-    const ticketStub = document.getElementById('ticketStub');
-    const tearBtn = document.getElementById('tearBtn');
-    const ritualScreen = document.getElementById('ritualScreen');
-    const ritualPhrase = document.getElementById('ritualPhrase');
-    const timerWrap = document.getElementById('timerWrap');
-    const countdownNum = document.getElementById('countdownNum');
-    const timerBar = document.getElementById('timerBar');
-    const echoBlock = document.getElementById('echoBlock');
-    const echoPlace = document.getElementById('echoPlace');
-    const newBtn = document.getElementById('newBtn');
-
-    const destinations = [
-      "la mer en hiver.",
-      "un endroit sans bruit.",
-      "le Tokyo des années 90.",
-      "un train de nuit vers nulle part.",
-      "une île sans réseau.",
-      "le sommet d’une montagne vide.",
-      "un café ouvert à 3h du matin.",
-      "une ville où personne ne me connaît.",
-      "le bord d’un lac silencieux.",
-      "un ciel sans nuages.",
-      "une maison qui sent le pain chaud.",
-      "l’été de mes douze ans."
-    ];
-
-    let countdownInterval = null;
-    let fadeTimeout = null;
-    let echoTimeout = null;
-
-    function pickDestination() {
-      const index = Math.floor(Math.random() * destinations.length);
-      return destinations[index];
-    }
-
-    function clearTimers() {
-      clearInterval(countdownInterval);
-      clearTimeout(fadeTimeout);
-      clearTimeout(echoTimeout);
-    }
-
-    tearBtn.addEventListener('click', () => {
-      clearTimers();
-
-      const rect = ticketStub.getBoundingClientRect();
-      spawnBurst(rect.left + rect.width / 2, rect.top, 26);
-
-      // 1. Отрываем корешок
-      ticketStub.classList.add('tearing');
-
-      // 2. Мягко растворяем билет и запускаем 10 секунд тишины
-      fadeTimeout = setTimeout(() => {
-        ticketAssembly.classList.add('fade-out');
-
-        setTimeout(() => {
-          ticketAssembly.classList.add('hidden');
-          startRitual();
-        }, 500);
-      }, 450);
-    });
-
-    function startRitual() {
-      ritualPhrase.textContent = "Fermez les yeux 10 secondes.";
-      countdownNum.textContent = "10";
-      timerWrap.classList.remove('hidden');
-      echoBlock.classList.add('hidden');
-      ritualScreen.classList.remove('hidden');
-
-      // Сброс и запуск плавной полосы на 10 секунд
-      timerBar.style.transition = 'none';
-      timerBar.style.width = '100%';
-      void timerBar.offsetWidth;
-      timerBar.style.transition = 'width 10s linear';
-      timerBar.style.width = '0%';
-
-      let seconds = 10;
-      countdownInterval = setInterval(() => {
-        seconds -= 1;
-        if (seconds > 0) {
-          countdownNum.textContent = String(seconds);
-        } else {
-          clearInterval(countdownInterval);
-          timerWrap.classList.add('hidden');
-          ritualPhrase.textContent = "Vous y êtes.";
-
-          // Через 1.4 секунды показываем эхо другого пассажира
-          echoTimeout = setTimeout(() => {
-            echoPlace.textContent = pickDestination();
-            echoBlock.classList.remove('hidden');
-          }, 1400);
-        }
-      }, 1000);
-    }
-
-    newBtn.addEventListener('click', () => {
-      clearTimers();
-      ritualScreen.classList.add('hidden');
-      ticketStub.classList.remove('tearing');
-      ticketAssembly.classList.remove('hidden', 'fade-out');
-    });
-
-    // Летающие восьмилучевые звёзды с искрами
+    // Летающие восьмилучевые звёзды с искрами на фоне
     const canvas = document.getElementById('starfield');
     const ctx = canvas.getContext('2d');
     let W = 0, H = 0, dpr = 1;
@@ -210,22 +96,6 @@
       ctx.closePath();
       ctx.fill();
       ctx.restore();
-    }
-
-    function spawnBurst(x, y, count) {
-      for (let i = 0; i < count; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = 1.2 + Math.random() * 3.5;
-        sparks.push({
-          x, y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          size: 2 + Math.random() * 3,
-          life: 1,
-          decay: 0.018 + Math.random() * 0.02,
-          color: Math.random() > 0.35 ? '#fff38a' : '#ffffff'
-        });
-      }
     }
 
     function animate(time) {
