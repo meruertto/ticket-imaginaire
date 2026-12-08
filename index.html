@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TICKET IMAGINAIRE</title>
   <link rel="stylesheet" href="https://use.typekit.net/lao3nhb.css">
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
 
@@ -13,49 +13,54 @@
   <div class="riso-grain" aria-hidden="true"></div>
 
   <main class="ticket-wrapper">
-    <div class="ticket">
+    <div class="ticket-assembly">
 
-      <!-- ЭКРАН 1: Протокол -->
-      <section id="stepProtocol" class="ticket-layout">
-        <div class="ticket-main">
+      <!-- ВЕРХНЯЯ ЧАСТЬ БИЛЕТА (остаётся на месте) -->
+      <section class="ticket-top">
+        <div class="white-frame">
           <img src="ornament.png" alt="" class="ornament-frame" aria-hidden="true" />
           <div class="safe-zone">
             <h1>TICKET<br>IMAGINAIRE</h1>
-            <ol class="steps">
-              <li>Détachez un billet.</li>
-              <li>Écrivez votre destination.</li>
-              <li>Accrochez-la au fil.</li>
-            </ol>
-          </div>
-        </div>
-
-        <div class="perforation-dots" aria-hidden="true"></div>
-
-        <button id="validateBtn" class="ticket-stub" type="button">
-          <span>VALIDER MON DÉPART</span>
-        </button>
-      </section>
-
-      <!-- ЭКРАН 2: Подтверждение -->
-      <section id="stepStamped" class="ticket-layout hidden">
-        <div class="ticket-main">
-          <img src="ornament.png" alt="" class="ornament-frame" aria-hidden="true" />
-          <div class="safe-zone stamped">
-            <p class="eyebrow">DÉPART VALIDÉ</p>
-            <h1 id="departTime" class="time-display">00:00:00</h1>
-            <p id="passengerCode" class="ticket-num">N° 001</p>
-            <p class="poetic-text">
-              Bon voyage.<br>
-              Votre destination flotte<br>
-              désormais dans l’espace.
+            <p class="story">
+              Prenez un billet papier,<br>
+              écrivez votre destination<br>
+              et accrochez-la au fil.
+            </p>
+            <p class="hint">
+              Puis détachez votre talon ci-dessous<br>
+              pour lancer le départ.
             </p>
           </div>
         </div>
+      </section>
 
-        <div class="perforation-dots" aria-hidden="true"></div>
+      <!-- НИЖНИЙ ОТРЫВНОЙ КОРЕШОК (физически отрывается и падает) -->
+      <section id="ticketStub" class="ticket-bottom">
+        <div class="perforation-line" aria-hidden="true"></div>
+        <div class="white-frame stub-frame">
+          <label for="destInput" class="stub-label">DESTINATION :</label>
+          <input
+            id="destInput"
+            class="dest-input"
+            type="text"
+            placeholder="Nommez-le..."
+            autocomplete="off"
+            maxlength="40"
+          />
+          <p id="errorMsg" class="error-msg" aria-live="polite"></p>
+          <button id="tearBtn" class="tear-btn" type="button">
+            DÉTACHER LE TALON
+          </button>
+        </div>
+      </section>
 
-        <button id="resetBtn" class="ticket-stub" type="button">
-          <span>REVOIR LES ÉTAPES</span>
+      <!-- ПОСЛЕ ОТРЫВА (появляется мягко под билетом) -->
+      <section id="afterTear" class="after-tear hidden">
+        <p class="voyage-text">
+          Bon voyage vers <span id="chosenPlace"></span>.
+        </p>
+        <button id="newBtn" class="again-btn" type="button">
+          ← Nouveau départ
         </button>
       </section>
 
@@ -63,44 +68,57 @@
   </main>
 
   <script>
-    const stepProtocol = document.getElementById('stepProtocol');
-    const stepStamped = document.getElementById('stepStamped');
-    const validateBtn = document.getElementById('validateBtn');
-    const resetBtn = document.getElementById('resetBtn');
-    const departTime = document.getElementById('departTime');
-    const passengerCode = document.getElementById('passengerCode');
+    const ticketStub = document.getElementById('ticketStub');
+    const destInput = document.getElementById('destInput');
+    const errorMsg = document.getElementById('errorMsg');
+    const tearBtn = document.getElementById('tearBtn');
+    const afterTear = document.getElementById('afterTear');
+    const chosenPlace = document.getElementById('chosenPlace');
+    const newBtn = document.getElementById('newBtn');
 
-    const COUNT_KEY = 'ticket_imaginaire_depart_count';
+    function handleTear() {
+      const value = destInput.value.trim();
+      if (!value) {
+        errorMsg.textContent = 'Écrivez d’abord un lieu.';
+        destInput.focus();
+        ticketStub.classList.remove('shake');
+        void ticketStub.offsetWidth;
+        ticketStub.classList.add('shake');
+        return;
+      }
 
-    function getNextTicketNumber() {
-      let count = parseInt(localStorage.getItem(COUNT_KEY) || '17', 10);
-      count += 1;
-      localStorage.setItem(COUNT_KEY, String(count));
-      return String(count).padStart(3, '0');
+      errorMsg.textContent = '';
+      chosenPlace.textContent = value;
+
+      // Искры прямо из линии отрыва
+      const rect = ticketStub.getBoundingClientRect();
+      spawnBurst(rect.left + rect.width / 2, rect.top, 28);
+
+      // Запускаем анимацию отрыва корешка
+      ticketStub.classList.add('tearing');
+
+      setTimeout(() => {
+        ticketStub.classList.add('hidden');
+        afterTear.classList.remove('hidden');
+      }, 680);
     }
 
-    function getCurrentTime() {
-      return new Date().toLocaleTimeString('fr-FR', {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit'
-      });
-    }
-
-    validateBtn.addEventListener('click', () => {
-      departTime.textContent = getCurrentTime();
-      passengerCode.textContent = 'N° ' + getNextTicketNumber();
-      stepProtocol.classList.add('hidden');
-      stepStamped.classList.remove('hidden');
-      spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 26);
+    tearBtn.addEventListener('click', handleTear);
+    destInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleTear();
+    });
+    destInput.addEventListener('input', () => {
+      if (errorMsg.textContent) errorMsg.textContent = '';
     });
 
-    resetBtn.addEventListener('click', () => {
-      stepStamped.classList.add('hidden');
-      stepProtocol.classList.remove('hidden');
+    newBtn.addEventListener('click', () => {
+      afterTear.classList.add('hidden');
+      destInput.value = '';
+      ticketStub.classList.remove('tearing', 'hidden');
+      destInput.focus();
     });
 
-    // Восьмилучевые звёзды с искрами на тёмно-синем фоне
+    // Летающие восьмилучевые звёзды с искрами на фоне
     const canvas = document.getElementById('starfield');
     const ctx = canvas.getContext('2d');
     let W = 0, H = 0, dpr = 1;
@@ -122,9 +140,9 @@
     const flyers = Array.from({ length: 8 }, (_, i) => ({
       x: Math.random() * W,
       y: Math.random() * H,
-      vx: (Math.random() > 0.5 ? 1 : -1) * (0.5 + Math.random() * 0.7),
-      vy: (Math.random() - 0.5) * 0.55,
-      size: 6.5 + Math.random() * 5,
+      vx: (Math.random() > 0.5 ? 1 : -1) * (0.45 + Math.random() * 0.65),
+      vy: (Math.random() - 0.5) * 0.5,
+      size: 6 + Math.random() * 5,
       rot: Math.random() * Math.PI,
       vrot: (Math.random() - 0.5) * 0.02,
       phase: i * 1.1
@@ -154,14 +172,14 @@
     function spawnBurst(x, y, count) {
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = 1.2 + Math.random() * 3.2;
+        const speed = 1.2 + Math.random() * 3.5;
         sparks.push({
           x, y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           size: 2 + Math.random() * 3,
           life: 1,
-          decay: 0.02 + Math.random() * 0.02,
+          decay: 0.018 + Math.random() * 0.02,
           color: Math.random() > 0.35 ? '#fff38a' : '#ffffff'
         });
       }
@@ -178,7 +196,7 @@
         if (s.x < 24 || s.x > W - 24) s.vx *= -1;
         if (s.y < 24 || s.y > H - 24) s.vy *= -1;
 
-        if (Math.random() < 0.5) {
+        if (Math.random() < 0.45) {
           sparks.push({
             x: s.x + (Math.random() - 0.5) * 4,
             y: s.y + (Math.random() - 0.5) * 4,
@@ -191,7 +209,7 @@
           });
         }
 
-        drawStar8(s.x, s.y, s.size, s.rot, 0.92, '#fff078');
+        drawStar8(s.x, s.y, s.size, s.rot, 0.9, '#fff078');
       }
 
       for (let i = sparks.length - 1; i >= 0; i--) {
