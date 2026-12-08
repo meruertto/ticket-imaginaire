@@ -5,17 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TICKET IMAGINAIRE</title>
   <link rel="stylesheet" href="https://use.typekit.net/lao3nhb.css">
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
 
   <canvas id="starfield" aria-hidden="true"></canvas>
   <div class="riso-grain" aria-hidden="true"></div>
 
-  <main class="ticket-wrapper">
-    <div class="ticket-assembly">
-
-      <!-- ВЕРХНЯЯ ЧАСТЬ БИЛЕТА -->
+  <main class="stage">
+    <!-- БИЛЕТ -->
+    <div id="ticketAssembly" class="ticket-assembly">
       <section class="ticket-top">
         <div class="white-frame">
           <img src="ornament.png" alt="" class="ornament-frame" aria-hidden="true" />
@@ -30,49 +29,139 @@
         </div>
       </section>
 
-      <!-- НИЖНИЙ ОТРЫВНОЙ КОРЕШОК-КНОПКА -->
       <section id="ticketStub" class="ticket-bottom">
         <div class="perforation-line" aria-hidden="true"></div>
         <button id="tearBtn" class="white-frame stub-btn" type="button">
           VALIDER MON DÉPART
         </button>
       </section>
-
-      <!-- ПОСЛЕ ОТРЫВА -->
-      <section id="afterTear" class="after-tear hidden">
-        <p class="voyage-text">Bon voyage.</p>
-        <button id="newBtn" class="again-btn" type="button">
-          ← Revoir les étapes
-        </button>
-      </section>
-
     </div>
+
+    <!-- ЭКРАН РИТУАЛА (10 секунд паузы + эхо другого пассажира) -->
+    <section id="ritualScreen" class="ritual-screen hidden" aria-live="polite">
+      <p id="ritualPhrase" class="ritual-phrase">Fermez les yeux 10 secondes.</p>
+
+      <div id="timerWrap" class="timer-wrap">
+        <span id="countdownNum" class="countdown-num">10</span>
+        <div class="timer-track">
+          <div id="timerBar" class="timer-bar"></div>
+        </div>
+      </div>
+
+      <div id="echoBlock" class="echo-block hidden">
+        <p class="echo-label">AVANT VOUS, UN AUTRE VOYAGEUR EST PARTI VERS</p>
+        <p id="echoPlace" class="echo-place"></p>
+        <button id="newBtn" class="again-btn" type="button">
+          ← Revoir le billet
+        </button>
+      </div>
+    </section>
   </main>
 
   <script>
+    const ticketAssembly = document.getElementById('ticketAssembly');
     const ticketStub = document.getElementById('ticketStub');
     const tearBtn = document.getElementById('tearBtn');
-    const afterTear = document.getElementById('afterTear');
+    const ritualScreen = document.getElementById('ritualScreen');
+    const ritualPhrase = document.getElementById('ritualPhrase');
+    const timerWrap = document.getElementById('timerWrap');
+    const countdownNum = document.getElementById('countdownNum');
+    const timerBar = document.getElementById('timerBar');
+    const echoBlock = document.getElementById('echoBlock');
+    const echoPlace = document.getElementById('echoPlace');
     const newBtn = document.getElementById('newBtn');
 
+    const destinations = [
+      "la mer en hiver.",
+      "un endroit sans bruit.",
+      "le Tokyo des années 90.",
+      "un train de nuit vers nulle part.",
+      "une île sans réseau.",
+      "le sommet d’une montagne vide.",
+      "un café ouvert à 3h du matin.",
+      "une ville où personne ne me connaît.",
+      "le bord d’un lac silencieux.",
+      "un ciel sans nuages.",
+      "une maison qui sent le pain chaud.",
+      "l’été de mes douze ans."
+    ];
+
+    let countdownInterval = null;
+    let fadeTimeout = null;
+    let echoTimeout = null;
+
+    function pickDestination() {
+      const index = Math.floor(Math.random() * destinations.length);
+      return destinations[index];
+    }
+
+    function clearTimers() {
+      clearInterval(countdownInterval);
+      clearTimeout(fadeTimeout);
+      clearTimeout(echoTimeout);
+    }
+
     tearBtn.addEventListener('click', () => {
+      clearTimers();
+
       const rect = ticketStub.getBoundingClientRect();
       spawnBurst(rect.left + rect.width / 2, rect.top, 26);
 
+      // 1. Отрываем корешок
       ticketStub.classList.add('tearing');
 
-      setTimeout(() => {
-        ticketStub.classList.add('hidden');
-        afterTear.classList.remove('hidden');
-      }, 650);
+      // 2. Мягко растворяем билет и запускаем 10 секунд тишины
+      fadeTimeout = setTimeout(() => {
+        ticketAssembly.classList.add('fade-out');
+
+        setTimeout(() => {
+          ticketAssembly.classList.add('hidden');
+          startRitual();
+        }, 500);
+      }, 450);
     });
+
+    function startRitual() {
+      ritualPhrase.textContent = "Fermez les yeux 10 secondes.";
+      countdownNum.textContent = "10";
+      timerWrap.classList.remove('hidden');
+      echoBlock.classList.add('hidden');
+      ritualScreen.classList.remove('hidden');
+
+      // Сброс и запуск плавной полосы на 10 секунд
+      timerBar.style.transition = 'none';
+      timerBar.style.width = '100%';
+      void timerBar.offsetWidth;
+      timerBar.style.transition = 'width 10s linear';
+      timerBar.style.width = '0%';
+
+      let seconds = 10;
+      countdownInterval = setInterval(() => {
+        seconds -= 1;
+        if (seconds > 0) {
+          countdownNum.textContent = String(seconds);
+        } else {
+          clearInterval(countdownInterval);
+          timerWrap.classList.add('hidden');
+          ritualPhrase.textContent = "Vous y êtes.";
+
+          // Через 1.4 секунды показываем эхо другого пассажира
+          echoTimeout = setTimeout(() => {
+            echoPlace.textContent = pickDestination();
+            echoBlock.classList.remove('hidden');
+          }, 1400);
+        }
+      }, 1000);
+    }
 
     newBtn.addEventListener('click', () => {
-      afterTear.classList.add('hidden');
-      ticketStub.classList.remove('tearing', 'hidden');
+      clearTimers();
+      ritualScreen.classList.add('hidden');
+      ticketStub.classList.remove('tearing');
+      ticketAssembly.classList.remove('hidden', 'fade-out');
     });
 
-    // Летающие восьмилучевые звёзды с искрами на фоне
+    // Летающие восьмилучевые звёзды с искрами
     const canvas = document.getElementById('starfield');
     const ctx = canvas.getContext('2d');
     let W = 0, H = 0, dpr = 1;
