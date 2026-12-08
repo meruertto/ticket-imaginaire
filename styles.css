@@ -43,31 +43,42 @@ body {
   background-size: 160px 160px;
 }
 
-.ticket-wrapper {
+.stage {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 390px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
+/* ВЫТЯНУТЫЕ ПРОПОРЦИИ БИЛЕТА */
 .ticket-assembly {
+  width: 100%;
+  max-width: 340px;
   display: flex;
   flex-direction: column;
   filter: drop-shadow(0 24px 44px rgba(14, 19, 52, 0.42));
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.ticket-assembly.fade-out {
+  opacity: 0;
+  transform: translateY(-10px);
 }
 
 /* ВЕРХНЯЯ ЧАСТЬ БИЛЕТА */
 .ticket-top {
   position: relative;
-  background: radial-gradient(circle at 50% 58%, var(--peach) 0%, var(--pink) 58%, var(--lavender) 100%);
-  padding: 16px 16px 14px;
+  background: radial-gradient(circle at 50% 56%, var(--peach) 0%, var(--pink) 58%, var(--lavender) 100%);
+  padding: 14px 14px 12px;
   -webkit-mask-image:
-    radial-gradient(circle 12px at 0 100%, transparent 98%, #000 100%),
-    radial-gradient(circle 12px at 100% 100%, transparent 98%, #000 100%);
+    radial-gradient(circle 11px at 0 100%, transparent 98%, #000 100%),
+    radial-gradient(circle 11px at 100% 100%, transparent 98%, #000 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    radial-gradient(circle 12px at 0 100%, transparent 98%, #000 100%),
-    radial-gradient(circle 12px at 100% 100%, transparent 98%, #000 100%);
+    radial-gradient(circle 11px at 0 100%, transparent 98%, #000 100%),
+    radial-gradient(circle 11px at 100% 100%, transparent 98%, #000 100%);
   mask-composite: intersect;
 }
 
@@ -75,16 +86,16 @@ body {
 .ticket-bottom {
   position: relative;
   background: linear-gradient(180deg, #df9ecc 0%, var(--lavender) 100%);
-  padding: 14px 16px 16px;
+  padding: 12px 14px 14px;
   transform-origin: top left;
   transition: transform 0.65s cubic-bezier(0.32, 0, 0.67, 0), opacity 0.65s ease;
   -webkit-mask-image:
-    radial-gradient(circle 12px at 0 0, transparent 98%, #000 100%),
-    radial-gradient(circle 12px at 100% 0, transparent 98%, #000 100%);
+    radial-gradient(circle 11px at 0 0, transparent 98%, #000 100%),
+    radial-gradient(circle 11px at 100% 0, transparent 98%, #000 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    radial-gradient(circle 12px at 0 0, transparent 98%, #000 100%),
-    radial-gradient(circle 12px at 100% 0, transparent 98%, #000 100%);
+    radial-gradient(circle 11px at 0 0, transparent 98%, #000 100%),
+    radial-gradient(circle 11px at 100% 0, transparent 98%, #000 100%);
   mask-composite: intersect;
 }
 
@@ -97,8 +108,8 @@ body {
 .perforation-line {
   position: absolute;
   top: 0;
-  left: 18px;
-  right: 18px;
+  left: 16px;
+  right: 16px;
   height: 4px;
   transform: translateY(-50%);
   background-image: radial-gradient(circle, rgba(255, 255, 255, 0.95) 2px, transparent 2.5px);
@@ -109,12 +120,13 @@ body {
 .white-frame {
   position: relative;
   border: 2px solid rgba(255, 255, 255, 0.92);
-  border-radius: 22px;
+  border-radius: 20px;
   overflow: hidden;
 }
 
+/* Удлинённая верхняя часть */
 .ticket-top .white-frame {
-  min-height: 410px;
+  min-height: 485px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -134,17 +146,17 @@ body {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: 64px 74px;
+  padding: 72px 58px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: 28px;
 }
 
 h1 {
   font-family: "amboy-black", sans-serif;
-  font-size: 30px;
+  font-size: 28px;
   line-height: 0.96;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -156,24 +168,24 @@ h1 {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  max-width: 210px;
+  gap: 14px;
+  max-width: 190px;
 }
 
 .steps li {
-  font-size: 17px;
-  line-height: 1.35;
+  font-size: 16.5px;
+  line-height: 1.38;
   color: var(--ink);
 }
 
 /* КОРЕШОК-КНОПКА */
 .stub-btn {
   width: 100%;
-  min-height: 82px;
+  min-height: 92px;
   background: transparent;
   color: var(--ink);
   font-family: "amboy-black", sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
@@ -187,36 +199,98 @@ h1 {
   background: rgba(255, 255, 255, 0.25);
 }
 
-/* ПОСЛЕ ОТРЫВА */
-.after-tear {
-  margin-top: 24px;
+/* ЭКРАН РИТУАЛА И ЭХА */
+.ritual-screen {
+  max-width: 360px;
+  width: 100%;
   text-align: center;
   color: var(--white);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  animation: fadeIn 0.4s ease;
+  gap: 26px;
+  padding: 20px;
+  animation: fadeIn 0.8s ease;
 }
 
-.voyage-text {
+.ritual-phrase {
+  font-family: "rhythm-two-solid", serif;
+  font-size: 25px;
+  line-height: 1.35;
+  color: var(--white);
+}
+
+.timer-wrap {
+  width: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.countdown-num {
+  font-family: "amboy-black", sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.timer-track {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+
+.timer-bar {
+  height: 100%;
+  width: 100%;
+  background: var(--white);
+}
+
+.echo-block {
+  margin-top: 10px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: fadeIn 0.9s ease;
+}
+
+.echo-label {
+  font-family: "amboy-black", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 260px;
+}
+
+.echo-place {
   font-family: "rhythm-two-solid", serif;
   font-size: 22px;
+  line-height: 1.35;
   color: var(--white);
 }
 
 .again-btn {
+  margin-top: 18px;
   background: none;
   border: none;
-  color: var(--white);
+  color: rgba(255, 255, 255, 0.75);
   font-family: "amboy-black", sans-serif;
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 4px;
-  opacity: 0.85;
+}
+
+.again-btn:hover {
+  color: var(--white);
 }
 
 .hidden {
@@ -228,14 +302,14 @@ h1 {
   to { opacity: 1; transform: translateY(0); }
 }
 
-@media (max-width: 390px) {
+@media (max-width: 360px) {
   .safe-zone {
-    padding: 56px 60px;
+    padding: 64px 46px;
   }
   h1 {
-    font-size: 27px;
+    font-size: 25px;
   }
   .steps li {
-    font-size: 16px;
+    font-size: 15.5px;
   }
 }
