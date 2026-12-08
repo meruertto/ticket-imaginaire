@@ -1,10 +1,8 @@
 :root {
-  --blue-ink: #38499e;
-  --blue-dark: #232f6e;
-  --lavender: #9c88c4;
-  --pink: #f4b6d8;
-  --cream-yellow: #fdf0b3;
-  --white: #ffffff;
+  --ink: #38499e;
+  --bg-top: #9d8ec7;
+  --bg-mid: #f2b7d8;
+  --bg-bot: #f9ebb2;
 }
 
 * {
@@ -14,273 +12,167 @@
 }
 
 body {
-  min-height: 100vh;
-  font-family: 'Lora', serif;
-  color: var(--blue-ink);
-  background: linear-gradient(160deg, #8e83be 0%, #e7a9d1 42%, #fae8b4 82%, #e5a7cf 100%);
-  background-attachment: fixed;
+  min-height: 100svh;
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+  color: var(--ink);
+  font-family: "rhythm-two-solid", serif;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px 16px;
+  padding: 18px;
 }
 
-.container {
-  width: 100%;
-  max-width: 440px;
-}
-
-.card {
+.ticket-sheet {
   position: relative;
-  background: radial-gradient(circle at 50% 45%, var(--cream-yellow) 0%, var(--pink) 62%, var(--lavender) 100%);
-  border: 2.5px solid var(--white);
-  border-radius: 28px;
-  padding: 34px 24px 28px;
-  box-shadow: 0 18px 40px rgba(56, 73, 158, 0.2);
-  overflow: hidden;
-  animation: fadeSlide 0.4s ease;
+  width: 100%;
+  max-width: 430px;
+  min-height: 82svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 58px 36px;
 }
 
-.card::before {
-  content: "";
+/* Твой орнамент ровно по краям листа */
+.ornament-frame {
   position: absolute;
-  inset: 9px;
-  border: 1.5px solid rgba(255, 255, 255, 0.85);
-  border-radius: 21px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
   pointer-events: none;
+  z-index: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
 .hidden {
   display: none;
 }
 
-.sparkle {
-  position: absolute;
-  color: #f6e66b;
-  font-size: 22px;
-  user-select: none;
-  text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
-}
-.top-left { top: 22px; left: 22px; }
-.top-right { top: 22px; right: 22px; }
-
-.badge {
-  text-align: center;
-  font-family: 'Space Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-  opacity: 0.85;
-}
-
+/* Заголовки в Amboy Black */
 h1 {
-  text-align: center;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 30px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-
-.lead {
-  text-align: center;
-  font-style: italic;
-  font-weight: 600;
-  font-size: 15px;
-  line-height: 1.45;
-  margin-bottom: 24px;
-  padding: 0 8px;
-}
-
-/* Пошаговый список */
-.steps-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-bottom: 26px;
-}
-
-.steps-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  background: rgba(255, 255, 255, 0.55);
-  border: 1.5px solid var(--white);
-  border-radius: 16px;
-  padding: 13px 14px;
-}
-
-.step-num {
-  flex-shrink: 0;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  background: var(--blue-ink);
-  color: var(--cream-yellow);
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 1px;
-}
-
-.step-text {
-  font-size: 14.5px;
-  line-height: 1.4;
-  color: var(--blue-dark);
-}
-
-.step-text strong {
-  font-family: 'Fredoka', sans-serif;
-  font-weight: 600;
+  font-family: "amboy-black", sans-serif;
+  font-size: clamp(32px, 8vw, 44px);
+  line-height: 0.98;
   letter-spacing: 0.02em;
-}
-
-/* Кнопки */
-.btn-primary {
-  width: 100%;
-  padding: 15px 20px;
-  background: var(--blue-ink);
-  color: var(--cream-yellow);
-  border: 2px solid var(--blue-ink);
-  border-radius: 16px;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
   text-transform: uppercase;
-  cursor: pointer;
-  transition: transform 0.15s ease, background 0.15s ease;
+  font-weight: 400;
 }
 
-.btn-primary:hover {
-  background: var(--blue-dark);
-  transform: translateY(-1px);
+.time-display {
+  font-size: clamp(36px, 9vw, 48px);
+  margin-top: 8px;
 }
 
-.btn-ghost {
-  display: block;
-  margin: 18px auto 0;
-  background: transparent;
-  border: none;
-  font-family: 'Space Mono', monospace;
-  font-size: 11px;
+.eyebrow {
+  font-family: "amboy-black", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--blue-ink);
-  opacity: 0.75;
-  cursor: pointer;
-  text-decoration: underline;
 }
 
-/* ЭКРАН 2: Иллюминатор и штамп */
-.stamped-card {
-  text-align: center;
-}
-
-.horizon-window {
-  position: relative;
-  width: 100%;
-  height: 210px;
-  border-radius: 999px;
-  border: 3px solid var(--white);
-  margin-bottom: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: linear-gradient(125deg, #7f74b8, #f2a8d2, #fdeca6, #9886c4);
-  background-size: 300% 300%;
-  animation: skyDrift 9s ease infinite;
-  box-shadow: inset 0 6px 20px rgba(56, 73, 158, 0.18);
-}
-
-.window-sparkle {
-  position: absolute;
-  color: var(--white);
+.subtitle,
+.question {
   font-size: 18px;
-  opacity: 0.85;
-  animation: pulseStar 3s ease-in-out infinite;
+  line-height: 1.35;
+  margin-top: 10px;
 }
-.s1 { top: 28px; left: 24%; }
-.s2 { bottom: 32px; right: 22%; animation-delay: 1.4s; }
 
-.stamp-ring {
-  border: 2px dashed var(--blue-ink);
-  border-radius: 18px;
-  padding: 14px 22px;
-  background: rgba(255, 255, 255, 0.45);
-  backdrop-filter: blur(4px);
-  transform: rotate(-2deg);
+/* Линия отрыва как на билете */
+.perforation {
+  width: 100%;
+  border-top: 1.5px dashed var(--ink);
+  opacity: 0.55;
+}
+
+/* Список шагов без лишних плашек */
+.protocol-steps {
+  list-style: none;
+  text-align: left;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-}
-
-.stamp-status {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
-.stamp-time {
-  font-family: 'Space Mono', monospace;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--blue-dark);
-}
-
-.stamp-code {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  opacity: 0.85;
-}
-
-h2 {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 23px;
-  margin-bottom: 10px;
-}
-
-.poetic-note {
-  font-style: italic;
-  font-weight: 600;
-  font-size: 14.5px;
-  line-height: 1.5;
-  margin-bottom: 20px;
+  gap: 16px;
   padding: 0 6px;
 }
 
-.meta-footer {
+.protocol-steps li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.num {
+  font-family: "amboy-black", sans-serif;
+  font-size: 14px;
+}
+
+.poetic-block {
   display: flex;
-  justify-content: center;
-  gap: 14px;
-  font-family: 'Fredoka', sans-serif;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.note {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.ticket-number {
+  font-family: "amboy-black", sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.1em;
+}
+
+/* Кнопка — строгая, печатная, без скруглений */
+.action-btn {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--ink);
+  color: var(--bg-bot);
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+  font-family: "amboy-black", sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.action-btn:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+.ticket-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: "amboy-black", sans-serif;
   font-size: 12px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   padding-top: 14px;
-  border-top: 2px dotted var(--white);
+  border-top: 1px solid rgba(56, 73, 158, 0.35);
 }
 
-@keyframes skyDrift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-@keyframes pulseStar {
-  0%, 100% { transform: scale(1); opacity: 0.5; }
-  50% { transform: scale(1.25); opacity: 1; }
-}
-
-@keyframes fadeSlide {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--ink);
+  font-family: "rhythm-two-solid", serif;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+  opacity: 0.8;
 }
