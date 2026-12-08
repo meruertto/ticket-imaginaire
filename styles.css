@@ -1,6 +1,6 @@
 :root {
   --ink: #38499e;
-  --ink-deep: #273377;
+  --ink-deep: #25306e;
   --sky: #2c387a;
   --lavender: #8487c4;
   --pink: #e6a3d1;
@@ -52,48 +52,76 @@ body {
   max-width: 390px;
 }
 
-/* Сам билет */
-.ticket {
-  position: relative;
-  width: 100%;
-  background: radial-gradient(circle at 50% 42%, var(--peach) 0%, var(--pink) 56%, var(--lavender) 100%);
-  padding: 16px;
-  box-shadow: 0 26px 60px rgba(14, 19, 52, 0.45);
-}
-
-/* Бумажное зерно на самом билете */
-.ticket::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 4;
-  opacity: 0.16;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  background-size: 140px 140px;
-}
-
-.ticket-layout {
+.ticket-assembly {
   display: flex;
   flex-direction: column;
-  animation: fadeIn 0.3s ease;
+  filter: drop-shadow(0 24px 44px rgba(14, 19, 52, 0.42));
 }
 
-.hidden {
-  display: none;
-}
-
-/* ВЕРХНЯЯ ЧАСТЬ: рамка с орнаментом */
-.ticket-main {
+/* ВЕРХНЯЯ ЧАСТЬ БИЛЕТА с настоящими прозрачными вырезами внизу по углам */
+.ticket-top {
   position: relative;
-  min-height: 455px;
+  background: radial-gradient(circle at 50% 58%, var(--peach) 0%, var(--pink) 58%, var(--lavender) 100%);
+  padding: 16px 16px 14px;
+  -webkit-mask-image:
+    radial-gradient(circle 12px at 0 100%, transparent 98%, #000 100%),
+    radial-gradient(circle 12px at 100% 100%, transparent 98%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 12px at 0 100%, transparent 98%, #000 100%),
+    radial-gradient(circle 12px at 100% 100%, transparent 98%, #000 100%);
+  mask-composite: intersect;
+}
+
+/* НИЖНИЙ КОРЕШОК с настоящими прозрачными вырезами сверху по углам */
+.ticket-bottom {
+  position: relative;
+  background: linear-gradient(180deg, #df9ecc 0%, var(--lavender) 100%);
+  padding: 14px 16px 16px;
+  transform-origin: top left;
+  transition: transform 0.65s cubic-bezier(0.32, 0, 0.67, 0), opacity 0.65s ease;
+  -webkit-mask-image:
+    radial-gradient(circle 12px at 0 0, transparent 98%, #000 100%),
+    radial-gradient(circle 12px at 100% 0, transparent 98%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 12px at 0 0, transparent 98%, #000 100%),
+    radial-gradient(circle 12px at 100% 0, transparent 98%, #000 100%);
+  mask-composite: intersect;
+}
+
+/* Анимация физического отрыва корешка */
+.ticket-bottom.tearing {
+  transform: translateY(150px) rotate(7deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Белая точечная перфорация строго на стыке двух частей */
+.perforation-line {
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 4px;
+  transform: translateY(-50%);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.95) 2px, transparent 2.5px);
+  background-size: 12px 4px;
+  background-repeat: repeat-x;
+}
+
+.white-frame {
+  position: relative;
   border: 2px solid rgba(255, 255, 255, 0.92);
-  border-radius: 24px;
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.ticket-top .white-frame {
+  min-height: 410px;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
 }
 
 .ornament-frame {
@@ -106,143 +134,169 @@ body {
   z-index: 1;
 }
 
-/* Безопасная зона с большими полями — текст не касается завитков */
 .safe-zone {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: 68px 66px;
+  padding: 62px 62px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 28px;
-}
-
-.safe-zone.stamped {
-  gap: 14px;
+  gap: 20px;
 }
 
 h1 {
   font-family: "amboy-black", sans-serif;
   font-size: 32px;
-  line-height: 0.96;
+  line-height: 0.95;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   font-weight: 400;
   color: var(--ink);
 }
 
-.time-display {
-  font-size: 36px;
+.story {
+  font-size: 18px;
+  line-height: 1.38;
+  color: var(--ink-deep);
 }
 
-.eyebrow,
-.ticket-num {
-  font-family: "amboy-black", sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.hint {
+  font-size: 15px;
+  line-height: 1.35;
   color: var(--ink);
+  opacity: 0.85;
 }
 
-.steps {
-  list-style: none;
+/* Внутренность отрывного корешка */
+.stub-frame {
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
-.steps li {
-  font-size: 17.5px;
-  line-height: 1.32;
-  color: var(--ink-deep);
-}
-
-.poetic-text {
-  font-size: 17px;
-  line-height: 1.42;
-  color: var(--ink-deep);
-  margin-top: 8px;
-}
-
-/* ЛИНИЯ ОТРЫВА + БОКОВЫЕ ВЫРЕЗЫ ровно на её уровне */
-.perforation-dots {
-  position: relative;
-  width: 100%;
-  height: 10px;
-  margin: 14px 0;
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.95) 2.5px, transparent 3px);
-  background-size: 14px 10px;
-  background-repeat: repeat-x;
-  background-position: center;
-}
-
-.perforation-dots::before,
-.perforation-dots::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: 24px;
-  height: 24px;
-  background: var(--sky);
-  border-radius: 50%;
-  transform: translateY(-50%);
-  z-index: 6;
-}
-
-.perforation-dots::before {
-  left: -28px;
-}
-
-.perforation-dots::after {
-  right: -28px;
-}
-
-/* НИЖНЯЯ ЧАСТЬ: отдельный отрывной корешок-кнопка */
-.ticket-stub {
-  width: 100%;
-  min-height: 82px;
-  border: 2px solid rgba(255, 255, 255, 0.92);
-  border-radius: 22px;
-  background: transparent;
-  color: var(--ink);
+.stub-label {
   font-family: "amboy-black", sans-serif;
-  font-size: 15px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+}
+
+.dest-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.45);
+  border: none;
+  border-bottom: 2px dashed var(--ink);
+  padding: 10px 12px;
+  color: var(--ink-deep);
+  font-family: "rhythm-two-solid", serif;
+  font-size: 19px;
+  outline: none;
+  border-radius: 6px 6px 0 0;
+  transition: background 0.15s ease;
+}
+
+.dest-input::placeholder {
+  color: rgba(56, 73, 158, 0.5);
+}
+
+.dest-input:focus {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.error-msg {
+  min-height: 18px;
+  font-size: 14px;
+  color: #a81c4c;
+}
+
+.tear-btn {
+  align-self: flex-start;
+  margin-top: 2px;
+  background: var(--ink);
+  color: var(--peach);
+  border: none;
+  border-radius: 999px;
+  padding: 11px 22px;
+  font-family: "amboy-black", sans-serif;
+  font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.18s ease, color 0.18s ease;
+  transition: transform 0.15s ease, background 0.15s ease;
 }
 
-.ticket-stub:hover {
-  background: rgba(255, 255, 255, 0.25);
-  color: var(--ink-deep);
+.tear-btn:hover {
+  background: var(--ink-deep);
+  transform: translateY(-1px);
 }
 
-.ticket-stub:active {
-  background: var(--ink);
+/* Блок после отрыва корешка */
+.after-tear {
+  margin-top: 22px;
+  text-align: center;
   color: var(--peach);
-  border-color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: fadeIn 0.45s ease;
+}
+
+.voyage-text {
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.voyage-text span {
+  font-family: "amboy-black", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fff38a;
+}
+
+.again-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-family: "amboy-black", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.hidden {
+  display: none;
+}
+
+.shake {
+  animation: shake 0.32s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(4px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @media (max-width: 390px) {
   .safe-zone {
-    padding: 58px 54px;
+    padding: 54px 48px;
   }
   h1 {
     font-size: 28px;
   }
-  .steps li,
-  .poetic-text {
-    font-size: 16px;
+  .story {
+    font-size: 16.5px;
   }
 }
