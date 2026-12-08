@@ -21,7 +21,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px 16px;
+  padding: 28px 16px;
   overflow-x: hidden;
 }
 
@@ -52,19 +52,12 @@ body {
   justify-content: center;
 }
 
-/* ВЫТЯНУТЫЕ ПРОПОРЦИИ БИЛЕТА */
 .ticket-assembly {
   width: 100%;
-  max-width: 340px;
+  max-width: 345px;
   display: flex;
   flex-direction: column;
   filter: drop-shadow(0 24px 44px rgba(14, 19, 52, 0.42));
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
-
-.ticket-assembly.fade-out {
-  opacity: 0;
-  transform: translateY(-10px);
 }
 
 /* ВЕРХНЯЯ ЧАСТЬ БИЛЕТА */
@@ -87,8 +80,6 @@ body {
   position: relative;
   background: linear-gradient(180deg, #df9ecc 0%, var(--lavender) 100%);
   padding: 12px 14px 14px;
-  transform-origin: top left;
-  transition: transform 0.65s cubic-bezier(0.32, 0, 0.67, 0), opacity 0.65s ease;
   -webkit-mask-image:
     radial-gradient(circle 11px at 0 0, transparent 98%, #000 100%),
     radial-gradient(circle 11px at 100% 0, transparent 98%, #000 100%);
@@ -97,12 +88,6 @@ body {
     radial-gradient(circle 11px at 0 0, transparent 98%, #000 100%),
     radial-gradient(circle 11px at 100% 0, transparent 98%, #000 100%);
   mask-composite: intersect;
-}
-
-.ticket-bottom.tearing {
-  transform: translateY(150px) rotate(7deg);
-  opacity: 0;
-  pointer-events: none;
 }
 
 .perforation-line {
@@ -124,9 +109,8 @@ body {
   overflow: hidden;
 }
 
-/* Удлинённая верхняя часть */
 .ticket-top .white-frame {
-  min-height: 485px;
+  min-height: 440px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -146,12 +130,12 @@ body {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: 72px 58px;
+  padding: 68px 58px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 28px;
+  gap: 26px;
 }
 
 h1 {
@@ -168,7 +152,7 @@ h1 {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 13px;
   max-width: 190px;
 }
 
@@ -178,133 +162,34 @@ h1 {
   color: var(--ink);
 }
 
-/* КОРЕШОК-КНОПКА */
-.stub-btn {
-  width: 100%;
-  min-height: 92px;
-  background: transparent;
-  color: var(--ink);
-  font-family: "amboy-black", sans-serif;
-  font-size: 14px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.18s ease;
-}
-
-.stub-btn:hover {
-  background: rgba(255, 255, 255, 0.25);
-}
-
-/* ЭКРАН РИТУАЛА И ЭХА */
-.ritual-screen {
-  max-width: 360px;
-  width: 100%;
+/* БЛОК NOTE D'INTENTION */
+.note-frame {
+  padding: 22px 24px;
   text-align: center;
-  color: var(--white);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 26px;
-  padding: 20px;
-  animation: fadeIn 0.8s ease;
+  gap: 10px;
 }
 
-.ritual-phrase {
-  font-family: "rhythm-two-solid", serif;
-  font-size: 25px;
-  line-height: 1.35;
-  color: var(--white);
-}
-
-.timer-wrap {
-  width: 180px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.countdown-num {
+.note-title {
   font-family: "amboy-black", sans-serif;
-  font-size: 16px;
-  letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.timer-track {
-  width: 100%;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.25);
-  overflow: hidden;
-}
-
-.timer-bar {
-  height: 100%;
-  width: 100%;
-  background: var(--white);
-}
-
-.echo-block {
-  margin-top: 10px;
-  padding-top: 26px;
-  border-top: 1px solid rgba(255, 255, 255, 0.25);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  animation: fadeIn 0.9s ease;
-}
-
-.echo-label {
-  font-family: "amboy-black", sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.72);
-  max-width: 260px;
-}
-
-.echo-place {
-  font-family: "rhythm-two-solid", serif;
-  font-size: 22px;
-  line-height: 1.35;
-  color: var(--white);
-}
-
-.again-btn {
-  margin-top: 18px;
-  background: none;
-  border: none;
-  color: rgba(255, 255, 255, 0.75);
-  font-family: "amboy-black", sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.1em;
+  font-size: 12px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  font-weight: 400;
+  color: var(--ink);
 }
 
-.again-btn:hover {
-  color: var(--white);
-}
-
-.hidden {
-  display: none;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+.note-text {
+  font-size: 15px;
+  line-height: 1.48;
+  color: var(--ink);
 }
 
 @media (max-width: 360px) {
   .safe-zone {
-    padding: 64px 46px;
+    padding: 60px 46px;
   }
   h1 {
     font-size: 25px;
